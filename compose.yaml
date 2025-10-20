@@ -1,0 +1,61 @@
+﻿services:
+  vacancy-db:
+    image: postgres:17
+    container_name: vacancy-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=fhsfhsuhbfusnfhreuhfksjn578372834
+      - POSTGRES_DB=Vacancies
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "postgres", "-d", "postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7.2-alpine
+    container_name: redis-cache
+    ports:
+      - "6739:6739"
+    volumes:
+      - redis_data:/data
+    restart: always
+  
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    hostname: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    
+  vacancy-api:
+    build:
+      context: VacancyManageService
+      dockerfile: Dockerfile
+    container_name: vacancy-api
+    ports:
+      - "20578:8080"
+    depends_on:
+      vacancy-db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
+    restart: always
+
+volumes:
+  postgres_data:
+  redis_data: 
+  

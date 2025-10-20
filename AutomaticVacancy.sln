@@ -1,0 +1,21 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VacancyManageService", "VacancyManageService\VacancyManageService.csproj", "{5CA38FE9-B84F-463A-808B-3E5239336361}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{3F0DB325-95CE-4250-A365-EAA55BC9FD7F}"
+	ProjectSection(SolutionItems) = preProject
+		compose.yaml = compose.yaml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5CA38FE9-B84F-463A-808B-3E5239336361}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CA38FE9-B84F-463A-808B-3E5239336361}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CA38FE9-B84F-463A-808B-3E5239336361}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CA38FE9-B84F-463A-808B-3E5239336361}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
